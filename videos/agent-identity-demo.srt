@@ -1,0 +1,320 @@
+1
+00:00:12,830 --> 00:00:27,267
+The shell variables used in this demo.
+
+2
+00:00:31,077 --> 00:00:36,400
+The command line asks Rancher to sign in alice and opens a web page.
+
+3
+00:00:37,300 --> 00:00:39,900
+The page names the application and what it asks for. Only alice can approve.
+
+4
+00:00:41,830 --> 00:00:46,430
+Now alice clicks Approve.
+
+5
+00:00:46,633 --> 00:00:50,293
+The warning line comes from the development build, which has no release version number.
+
+6
+00:00:50,293 --> 00:00:55,733
+The command line is now signed in as alice. The status shows who, and no token.
+
+7
+00:00:55,733 --> 00:01:02,367
+Rancher lists the demo cluster.
+
+8
+00:01:06,487 --> 00:01:09,857
+The Rancher CLI writes a kubeconfig for the sign-in of alice.
+
+9
+00:01:09,857 --> 00:01:19,477
+The CLI notes on stderr that it left out direct cluster endpoints, because alice can't read that setting. The kubeconfig works through Rancher.
+
+10
+00:01:19,477 --> 00:01:37,227
+kubectl runs the Rancher CLI for a short-lived token, and the file holds no secret.
+
+11
+00:01:37,227 --> 00:01:46,900
+kubectl lists the pod in the project of alice.
+
+12
+00:01:50,710 --> 00:01:55,410
+rancher-agent-demo is a test client that uses the built-in rancher-cli client ID. rancher-cli gets these commands later.
+
+13
+00:01:55,410 --> 00:01:58,533
+It asks for read-only access to one project.
+
+14
+00:01:58,833 --> 00:02:07,333
+The page shows the application, how many agent tokens alice has, and the access it asked for.
+
+15
+00:02:07,843 --> 00:02:12,343
+The access stays as asked, for 30 minutes. Then alice approves.
+
+16
+00:02:13,247 --> 00:02:18,747
+The agent now has a token limited to one project.
+
+17
+00:02:18,747 --> 00:02:23,447
+The token says who it acts for (alice), which agent, and the single approved scope.
+
+18
+00:02:23,447 --> 00:02:28,500
+The client has no sign-in yet, so it cannot read its own token record. That comes later.
+
+19
+00:02:32,630 --> 00:02:39,680
+In the approved project, the agent lists the pod.
+
+20
+00:02:39,680 --> 00:02:46,630
+Another project is refused, even though alice can read it.
+
+21
+00:02:46,630 --> 00:02:53,790
+Secrets are refused everywhere, even in the approved project.
+
+22
+00:02:53,790 --> 00:03:02,000
+Cluster-wide Rancher APIs are refused too.
+
+23
+00:03:06,120 --> 00:03:12,590
+An admin describes Claude Code to Rancher as a public OIDC client.
+
+24
+00:03:12,590 --> 00:03:17,130
+The admin registers it.
+
+25
+00:03:17,130 --> 00:03:21,170
+Rancher generates an ID for the client.
+
+26
+00:03:21,170 --> 00:03:27,367
+Rancher also creates an agent for the client. The agent is named after the client ID.
+
+27
+00:03:28,487 --> 00:03:32,167
+The test client asks for access on behalf of Claude Code: read-only, one project.
+
+28
+00:03:32,467 --> 00:03:40,487
+The page names claude-code as the application and shows the access it asked for.
+
+29
+00:03:40,487 --> 00:03:44,400
+alice approves.
+
+30
+00:03:45,000 --> 00:03:47,367
+claude-code now holds a token limited to one project.
+
+31
+00:03:48,287 --> 00:03:51,457
+Claude Code gets one tool, Bash. Only 'rancher-agent-demo get' commands are allowed.
+
+32
+00:03:51,457 --> 00:03:52,487
+A plain request: list the pods in two namespaces.
+
+33
+00:03:52,487 --> 00:03:57,237
+It cannot run login, authorize or exchange.
+
+34
+00:03:57,237 --> 00:04:03,587
+dev-ns is listed. prod-ns is refused with 403, and Claude Code reports the refusal.
+
+35
+00:04:03,587 --> 00:04:12,167
+The commands Claude Code ran. The 403 comes from the scope of the token.
+
+36
+00:04:13,457 --> 00:04:19,167
+The audit log ties each request to alice, to the agent (its client ID) and to the token.
+
+37
+00:04:23,287 --> 00:04:31,857
+The agent asks what it can see: one cluster, one project, one namespace.
+
+38
+00:04:31,857 --> 00:04:36,167
+Next, the same client signs in alice, to compare.
+
+39
+00:04:36,467 --> 00:04:41,467
+The same sign-in page again.
+
+40
+00:04:42,587 --> 00:04:46,987
+Approved again, as alice.
+
+41
+00:04:47,467 --> 00:04:50,867
+The client is signed in as alice.
+
+42
+00:04:51,127 --> 00:05:00,233
+The view of alice is wider: both projects and both namespaces.
+
+43
+00:05:04,353 --> 00:05:11,403
+The application asks for an agent token with the sign-in of alice. No consent page is needed.
+
+44
+00:05:11,403 --> 00:05:22,473
+The token record shows the kind and the user, and no approval, because nobody approved on a page.
+
+45
+00:05:22,473 --> 00:05:29,463
+The same scope rules apply: the dev project works.
+
+46
+00:05:29,463 --> 00:05:37,733
+The prod project is refused.
+
+47
+00:05:38,853 --> 00:05:48,953
+An admin can cap agent tokens per user. First, count the active agent tokens of alice, with the admin credentials in admin.kubeconfig (never shown).
+
+48
+00:05:48,953 --> 00:05:55,863
+Set the cap to that count.
+
+49
+00:05:55,863 --> 00:06:07,123
+The next request is refused, and the message names the setting.
+
+50
+00:06:07,123 --> 00:06:13,083
+The admin lifts the cap.
+
+51
+00:06:13,083 --> 00:06:23,300
+The request works again.
+
+52
+00:06:27,420 --> 00:06:33,233
+Now the account page of alice in the Rancher Dashboard.
+
+53
+00:06:33,933 --> 00:06:36,333
+The page lists the account and its API keys.
+
+54
+00:06:36,743 --> 00:06:47,943
+Agent Tokens: every active agent token, what it can reach, and when it ends.
+
+55
+00:06:49,020 --> 00:06:56,190
+Find the token record that the client holds.
+
+56
+00:06:56,190 --> 00:07:03,530
+Delete that record. The request is made as alice, with the login credentials from a file that is never shown on screen.
+
+57
+00:07:03,530 --> 00:07:11,700
+The agent's next request fails with 401 at once.
+
+58
+00:07:12,200 --> 00:07:24,300
+Back on the page, the list has one entry fewer.
+
+59
+00:07:28,553 --> 00:07:43,773
+The agent gets a token and lists the pod.
+
+60
+00:07:43,773 --> 00:07:52,473
+An admin disables the agent.
+
+61
+00:07:52,473 --> 00:08:01,843
+Its token stops working at once.
+
+62
+00:08:01,843 --> 00:08:07,633
+Someone asks for a new approval for the disabled agent.
+
+63
+00:08:08,533 --> 00:08:13,733
+The page says it is not approved, and why: the agent is disabled.
+
+64
+00:08:15,727 --> 00:08:20,727
+The terminal reports the same refusal.
+
+65
+00:08:20,727 --> 00:08:28,357
+The admin enables the agent again.
+
+66
+00:08:28,357 --> 00:08:37,500
+The same token works again.
+
+67
+00:08:41,620 --> 00:08:55,667
+Rancher's audit log: the user, the agent and the token for each request.
+
+68
+00:08:56,787 --> 00:09:09,533
+The cluster's own audit log shows the same token ID.
+
+69
+00:09:10,653 --> 00:09:25,633
+Consent approvals are logged: who approved, which application, which access.
+
+70
+00:09:25,633 --> 00:09:32,053
+No authorization code is in the log: the count is zero.
+
+71
+00:09:32,053 --> 00:09:39,933
+The sign-in state is replaced by a placeholder.
+
+72
+00:09:44,053 --> 00:09:50,333
+A cluster token made from the sign-in of alice. It stays in a variable and is never printed.
+
+73
+00:09:50,333 --> 00:09:58,513
+It works: 200.
+
+74
+00:09:58,513 --> 00:10:09,513
+The sign-out is sent to the server, not only removed locally.
+
+75
+00:10:09,513 --> 00:10:18,483
+The audit log shows the revoke.
+
+76
+00:10:18,483 --> 00:10:26,743
+The same cluster token now gets 401.
+
+77
+00:10:26,743 --> 00:10:33,133
+The tool is signed out.
+
+78
+00:10:33,133 --> 00:10:45,600
+kubectl's credential helper fails: the sign-in is gone.
+
+79
+00:10:46,720 --> 00:10:52,510
+The profile stays in the configuration, marked as logged out.
+
+80
+00:10:52,510 --> 00:11:00,533
+The profile is deleted.
+

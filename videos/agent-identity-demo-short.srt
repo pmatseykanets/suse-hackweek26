@@ -1,0 +1,128 @@
+1
+00:00:15,510 --> 00:00:20,210
+rancher-agent-demo is a test client that uses the built-in rancher-cli client ID. rancher-cli gets these commands later.
+
+2
+00:00:20,210 --> 00:00:23,333
+It asks for read-only access to one project.
+
+3
+00:00:23,633 --> 00:00:32,133
+The page shows the application, how many agent tokens alice has, and the access it asked for.
+
+4
+00:00:32,643 --> 00:00:37,143
+The access stays as asked, for 30 minutes. Then alice approves.
+
+5
+00:00:38,047 --> 00:00:43,547
+The agent now has a token limited to one project.
+
+6
+00:00:43,547 --> 00:00:48,247
+The token says who it acts for (alice), which agent, and the single approved scope.
+
+7
+00:00:57,430 --> 00:01:04,480
+In the approved project, the agent lists the pod.
+
+8
+00:01:04,480 --> 00:01:11,430
+Another project is refused, even though alice can read it.
+
+9
+00:01:11,430 --> 00:01:18,590
+Secrets are refused everywhere, even in the approved project.
+
+10
+00:01:18,590 --> 00:01:26,800
+Cluster-wide Rancher APIs are refused too.
+
+11
+00:01:30,920 --> 00:01:34,600
+Claude Code is registered with Rancher. The test client asks for access on behalf of Claude Code: read-only, one project.
+
+12
+00:01:34,900 --> 00:01:42,920
+The page names claude-code as the application and shows the access it asked for.
+
+13
+00:01:42,920 --> 00:01:46,833
+alice approves.
+
+14
+00:01:47,553 --> 00:01:50,723
+Claude Code gets one tool, Bash. Only 'rancher-agent-demo get' commands are allowed.
+
+15
+00:01:50,723 --> 00:01:51,753
+A plain request: list the pods in two namespaces.
+
+16
+00:01:51,753 --> 00:01:56,503
+It cannot run login or authorize.
+
+17
+00:01:56,503 --> 00:02:02,853
+dev-ns is listed. prod-ns is refused with 403, and Claude Code reports the refusal.
+
+18
+00:02:02,853 --> 00:02:11,433
+The commands Claude Code ran. The 403 comes from the scope of the token.
+
+19
+00:02:15,553 --> 00:02:21,367
+Now the account page of alice in the Rancher Dashboard.
+
+20
+00:02:22,067 --> 00:02:24,467
+The page lists the account and its API keys.
+
+21
+00:02:24,877 --> 00:02:36,077
+Agent Tokens: every active agent token, what it can reach, and when it ends.
+
+22
+00:02:37,153 --> 00:02:44,323
+Find the token record that the client holds.
+
+23
+00:02:44,323 --> 00:02:51,663
+Delete that record. The request is made as alice, with the login credentials from a file that is never shown on screen.
+
+24
+00:02:51,663 --> 00:02:59,833
+The agent's next request fails with 401 at once.
+
+25
+00:03:00,333 --> 00:03:12,433
+Back on the page, the list has one entry fewer.
+
+26
+00:03:16,687 --> 00:03:31,907
+The agent gets a token and lists the pod.
+
+27
+00:03:31,907 --> 00:03:40,607
+An admin disables the agent.
+
+28
+00:03:40,607 --> 00:03:49,977
+Its token stops working at once.
+
+29
+00:03:49,977 --> 00:03:55,767
+Someone asks for a new approval for the disabled agent.
+
+30
+00:03:56,667 --> 00:04:01,867
+The page says it is not approved, and why: the agent is disabled.
+
+31
+00:04:07,020 --> 00:04:21,067
+Rancher's audit log: the user, the agent and the token for each request.
+
+32
+00:04:22,187 --> 00:04:34,933
+The cluster's own audit log shows the same token ID.
+
