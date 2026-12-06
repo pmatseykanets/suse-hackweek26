@@ -15,9 +15,6 @@ records that name both the user and the agent. A proof of concept runs the desig
 
 ## Demo
 
-- [Full demo](videos/agent-identity-demo.mp4), 11 minutes ([subtitles](videos/agent-identity-demo.srt))
+- [Full demo](videos/agent-identity-demo.mp4), 12 minutes ([subtitles](videos/agent-identity-demo.srt))
 - [Short demo](videos/agent-identity-demo-short.mp4), 5 minutes
   ([subtitles](videos/agent-identity-demo-short.srt))
-
-The demo uses `rancher-agent-demo`, a test client that uses the built-in `rancher-cli` client ID.
-The recording will be updated when `rancher-cli` gets the agent token commands.
